@@ -27,5 +27,22 @@ Done.
 
 ### Step 2: Export Prometheus data
 ```sh
+source venv_tango/bin/activate
+# switch to correct folder
+cd nfv-benchmarking-result-archive/2019-05-17-zoo_sec02/
 
+tar -xvzf prometheus-data.tar.gz --strip-components=4
+chmod -R 777 prometheus-data
+
+# start a Prometheus instance pointing to the extracted data
+docker run --rm -d -p 9090:9090 -v "$(pwd)"/prometheus-data:/prometheus --name prometheus prom/prometheus
+
+# run export script
+ntfy done prom2csv -t result_ec_metrics.csv --output timeseries
+
+# clean up
+docker rm -f prometheus
+tar -czvf timeseries.tar.gz timeseries/
+rm -rf timeseries
+sudo rm -rf prometheus-data
 ```
