@@ -33,6 +33,7 @@ cd nfv-benchmarking-result-archive/2019-05-17-zoo_sec02/
 
 tar -xvzf prometheus-data.tar.gz --strip-components=4
 chmod -R 777 prometheus-data
+mkdir timeseries
 
 # start a Prometheus instance pointing to the extracted data
 docker run --rm -d -p 9090:9090 -v "$(pwd)"/prometheus-data:/prometheus --name prometheus prom/prometheus
