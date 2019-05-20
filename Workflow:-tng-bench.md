@@ -8,8 +8,8 @@ cd ~/sndzoo/common/scripts
 Archiving tng-bench results...
 SOURCE_DIR=../../ds_nfv_sec02/experiments/results/
 TARGET_DIR=/home/manuel/nfv-benchmarking-result-archive/2019-05-17-zoo_sec02
-tar: Removing leading `../../' from member names
-tar: Removing leading `/' from member names
+tar: Removing leading '../../' from member names
+tar: Removing leading '/' from member names
 ----------------------------------
 /home/manuel/nfv-benchmarking-result-archive/2019-05-17-zoo_sec02
 ├── [2.9K]  original_ped.yml
