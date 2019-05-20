@@ -37,7 +37,7 @@ chmod -R 777 prometheus-data
 # start a Prometheus instance pointing to the extracted data
 docker run --rm -d -p 9090:9090 -v "$(pwd)"/prometheus-data:/prometheus --name prometheus prom/prometheus
 
-# run export script
+# run export script (test: prom2csv -t result_ec_metrics.csv --output timeseries --limit 1)
 ntfy done prom2csv -t result_ec_metrics.csv --output timeseries
 
 # clean up
