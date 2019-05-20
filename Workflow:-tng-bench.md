@@ -1,4 +1,4 @@
-## Workflow
+## Workflow: Result collection
 
 ### Step 1: Archive raw results
 ```sh
