@@ -1,3 +1,6 @@
+## Workflow
+
+### Step 1: Archive raw results
 ```sh
 cd ~/sndzoo/common/scripts
 
@@ -20,5 +23,9 @@ tar: Removing leading '/' from member names
 0 directories, 4 files
 ----------------------------------
 Done.
+```
+
+### Step 2: Export Prometheus data
+```sh
 
 ```
