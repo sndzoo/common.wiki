@@ -1,3 +1,39 @@
+## Workflow: Experiment execution
+
+You can reproduce all experiments that are designed to be executed with our NFV benchmarking automation framework [tng-bench](https://github.com/sonata-nfv/tng-sdk-benchmark) using two separated Linux machines.
+
+### Step 0: Preparations
+
+First, you need to [install the tng-bench platform](https://github.com/sonata-nfv/tng-sdk-benchmark/wiki/Setup-execution-platform-(vim-emu)) together with [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator) and configure your testbed as described in this [guide](https://github.com/sonata-nfv/tng-sdk-benchmark/wiki/Setup-execution-platform-(vim-emu)).
+
+Once your testbed is installed you can clone SNDZoo's [common](https://github.com/sndzoo/common) repository and pull the used VNFs (this should be done on both machines of the testbed):
+
+```sh
+# 1. clone SNDZoo common
+$ git clone https://github.com/sndzoo/common.git
+
+# 2. pull VNF images
+$ cd common/vnfs/
+$ ./pull.sh
+```
+
+### Step 1: Experiment execution
+
+Next, you need to clone the repository of the data set you want to replicate. In this example we use [`ds_nfv_sec01`](https://github.com/sndzoo/ds_nfv_sec01) (this is only needed on the machine on which you installed tng-bench). In the repository, you find all configurations needed to rerun the experiment using tng-bench:
+
+
+```sh
+# 1. clone data set repository with experiment definitions
+$ git clone https://github.com/sndzoo/ds_nfv_sec01.git
+
+# 2. run the experiment using tng-bench
+$ cd ds_nfv_sec01/experiments
+# test run can be done with (tng-bench -p peds/zoo_sec01.yml --max-experiments 1)
+$ tng-bench -p peds/zoo_sec01.yml
+```
+
+Experiment runtimes of the published data sets can easily be > 80 hours!
+
 ## Workflow: Result collection
 
 ### Step 1: Archive raw results
@@ -5,24 +41,7 @@
 cd ~/sndzoo/common/scripts
 
 # run ./archive_results.sh $SOURCE_DIR $TARGET_NAME
-./archive-results.sh ../../ds_nfv_sec02/experiments/results/ 2019-05-17-zoo_sec02
-
-# output
-Archiving tng-bench results...
-SOURCE_DIR=../../ds_nfv_sec02/experiments/results/
-TARGET_DIR=/home/manuel/nfv-benchmarking-result-archive/2019-05-17-zoo_sec02
-tar: Removing leading '../../' from member names
-tar: Removing leading '/' from member names
-----------------------------------
-/home/manuel/nfv-benchmarking-result-archive/2019-05-17-zoo_sec02
-├── [2.9K]  original_ped.yml
-├── [408M]  prometheus-data.tar.gz
-├── [ 48M]  raw_results.tar.gz
-└── [3.3M]  result_ec_metrics.csv
-
-0 directories, 4 files
-----------------------------------
-Done.
+./archive-results.sh ../../ds_nfv_sec01/experiments/results/ 2019-05-17-zoo_sec01
 ```
 
 ### Step 2: Export Prometheus data
