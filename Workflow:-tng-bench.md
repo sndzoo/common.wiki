@@ -66,3 +66,18 @@ tar -czvf timeseries.tar.gz timeseries/
 rm -rf timeseries
 sudo rm -rf prometheus-data
 ```
+
+## Workflow: Tranlate/format collected data for SNDZoo
+
+TODO
+
+##  Workflow: Upload/Update data set to the SNDZoo
+
+### Initial upload
+
+TODO
+
+### Update
+
+TODO
+
