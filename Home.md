@@ -2,4 +2,4 @@
 
 Content:
 
-* [Benchmarking workflow with tng-bench](Workflow:-tng-bench)
+* [Benchmarking workflow with tng-bench](https://github.com/sndzoo/common/wiki/Workflow:-tng-bench)
