@@ -1,1 +1,1 @@
-After the experiment was executed, the results are available in `results/`. If you need help, please contact us: [![Gitter](https://badges.gitter.im/sndzoo/community.svg)](https://gitter.im/sndzoo/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+If you need help, please contact us: [![Gitter](https://badges.gitter.im/sndzoo/community.svg)](https://gitter.im/sndzoo/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
