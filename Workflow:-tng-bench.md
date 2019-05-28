@@ -103,7 +103,7 @@ dvc add data/raw_records.tar.gz
 
 git status
 git add data/*.dvc
-git commit -s -a -m "update"
+git commit -s -a -m "updated data set"
 
 dvc push -r upload
 git push
