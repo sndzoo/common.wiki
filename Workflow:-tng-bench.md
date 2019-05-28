@@ -79,5 +79,15 @@ TODO
 
 ### Update
 
+```sh
+cd ds_nfv_sec01/
+# get latest version
+git pull
+dvc pull
+
+# update the files
+
+# commit and push changes
 TODO
+```
 
