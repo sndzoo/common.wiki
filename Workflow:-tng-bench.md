@@ -76,6 +76,24 @@ cd ~/sndzoo/common/scripts
 ./transform_to_zoo.sh ~/nfv-benchmarking-result-archive/2019-05-20-zoo_sec02/ ~/sndzoo/ds_nfv_sec02
 ```
 
+Final format:
+
+```
+ds_nfv_sec01
+├── [git] meta/ped.yml							# defintion of the executed experiment
+├── [git] meta/ts_metrics.yml					# file that explains how Prometheus was dumped
+├── [git] meta/platform_hw_info.xml				# the hardware of the execution platform(s) (sudo lshw)
+├── [git] meta/platform_sw_info_os.txt			# infos about the used software (dpkg -l | grep ^ii)
+├── [git] meta/platform_sw_info_pkg.txt			# infos about the used software (cat /etc/os-release)
+├── [dvc] data/csv_experiments.csv				# synopsis of experiment results (one row per experiment)
+├── [dvc] data/csv_timeseries.tar.gz			# time series CSVs (as tar because >200,000 files)
+├── [dvc] data/raw_records.tar.gz				# RAW data: Logfiles, probe results etc.
+├── [dvc] data/raw_prometheus_data.tar.gz		# RAW data: Prometheus database files
+├── [git] LICENSE
+├── [git] .gitignore
+└── [git] README.md								# documentation
+```
+
 ##  Workflow: Upload/Update data set to the SNDZoo
 
 ### Initial data set upload
