@@ -69,7 +69,12 @@ sudo rm -rf prometheus-data
 
 ## Workflow: Tranlate/format collected data for SNDZoo
 
-TODO
+```sh
+# use transofrm script
+cd ~/sndzoo/common/scripts
+# run the trnasformation
+./transform_to_zoo.sh ~/nfv-benchmarking-result-archive/2019-05-20-zoo_sec02/ ~/sndzoo/ds_nfv_sec02
+```
 
 ##  Workflow: Upload/Update data set to the SNDZoo
 
@@ -85,9 +90,21 @@ cd ds_nfv_sec01/
 git pull
 dvc pull
 
-# update the files
+# update files manually or with transformation script
 
 # commit and push changes
-TODO
+git status
+dvc status
+
+dvc add data/csv_experiments.csv
+dvc add data/csv_timeseries.tar.gz
+dvc add data/raw_prometheus_data.tar.gz
+dvc add data/raw_records.tar.gz
+
+git status
+git add data/*.dvc
+
+dvc push -r upload
+git push
 ```
 
