@@ -78,11 +78,37 @@ cd ~/sndzoo/common/scripts
 
 ##  Workflow: Upload/Update data set to the SNDZoo
 
-### Initial upload
+### Initial data set upload
 
-TODO
+```sh
+# clone git repo and change to folder
+dvc init
+git commit -s -a -m "Inititalized DVC"
 
-### Update
+# configure remotes (default https for public pulls, and Amzon S3 for write)
+dvc remote add -d sndzoo https://sndzoo.s3.amazonaws.com/test_ds_nfv_sec01
+dvc remote add upload s3://sndzoo/test_ds_nfv_sec01
+git commit -s -a -m "Configured DVC"
+
+# add files
+dvc add data/csv_experiments.csv
+dvc add data/csv_timeseries.tar.gz
+dvc add data/raw_prometheus_data.tar.gz
+dvc add data/raw_records.tar.gz
+
+git add data/.gitignore
+git add data/csv_experiments.csv.dvc
+git add data/csv_timeseries.tar.gz.dvc
+git  add data/raw_prometheus_data.tar.gz.dvc
+git add data/raw_records.tar.gz.dvc
+git commit -s -a -m "Added first data files"
+
+# upload files (push to http not supported)
+dvc push -r upload
+git push
+```
+
+### Update data set
 
 ```sh
 cd ds_nfv_sec01/
@@ -109,3 +135,16 @@ dvc push -r upload
 git push
 ```
 
+## Further information
+
+### Configure DVC for use with Amazon S3
+
+```sh
+# configure credentials
+mkdir .aws
+vim .aws/credentials
+# include
+[default]
+aws_access_key_id=TODO
+aws_secret_access_key=TODO
+```
